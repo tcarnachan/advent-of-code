@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.809.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aoc2021", "Aoc2021\Aoc2021.csproj", "{E2BB6E67-B14D-42F6-B68A-B9A0BFEA51FB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|anycpu = Debug|anycpu
+		Release|anycpu = Release|anycpu
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E2BB6E67-B14D-42F6-B68A-B9A0BFEA51FB}.Debug|anycpu.ActiveCfg = Debug|anycpu
+		{E2BB6E67-B14D-42F6-B68A-B9A0BFEA51FB}.Debug|anycpu.Build.0 = Debug|anycpu
+		{E2BB6E67-B14D-42F6-B68A-B9A0BFEA51FB}.Release|anycpu.ActiveCfg = Release|anycpu
+		{E2BB6E67-B14D-42F6-B68A-B9A0BFEA51FB}.Release|anycpu.Build.0 = Release|anycpu
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {03393BD6-6B2E-404E-9618-D5E41688CCE2}
+	EndGlobalSection
+EndGlobal

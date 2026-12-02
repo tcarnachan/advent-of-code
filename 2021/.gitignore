@@ -1,0 +1,26 @@
+.DS_Store
+
+# Puzzle inputs
+*.txt
+
+# C# / Visual Studio (Aoc2021)
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userprefs
+*.suo
+*.pdb
+*.exe
+
+# Haskell (ghc build output)
+# Compiled executables have no extension (e.g. Day1/Day1), so ignore
+# everything named Day* inside a Day folder, then re-include source files.
+/Day*/Day*
+!/Day*/Day*.*
+*.hi
+*.o
+
+# Python
+__pycache__/
+*.pyc
