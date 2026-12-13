@@ -46,6 +46,7 @@ for r, c in damaged_traces:
 Part 1
 """
 def deduce(cells: dict[Vector2, Cell], to_check: set[Vector2]):
+  changed = set(to_check)
   while to_check:
     coord = to_check.pop()
     cell = cells[coord]
@@ -55,6 +56,7 @@ def deduce(cells: dict[Vector2, Cell], to_check: set[Vector2]):
       for neighbour in cell.pos_conns:
         cells[neighbour].pos_conns.remove(coord)
         to_check.add(neighbour)
+        changed.add(neighbour)
       cell.pos_conns.clear()
     elif len(cell.conns) + len(cell.pos_conns) == 2:
       cell.conns |= cell.pos_conns
@@ -63,7 +65,9 @@ def deduce(cells: dict[Vector2, Cell], to_check: set[Vector2]):
         neighbour_cell.pos_conns.remove(coord)
         neighbour_cell.conns.add(coord)
         to_check.add(neighbour)
+        changed.add(neighbour)
       cell.pos_conns.clear()
+  return changed
 
 print_times = { frozenset(trace_to_dir[k]): v
                for k, v in zip("|-F7LJ", [2, 3, 5, 7, 11, 13]) }
@@ -84,9 +88,9 @@ print(calc_time(cells))
 """
 Part 2
 """
-def find_closed_loop(cells: dict[Vector2, Cell]):
+def find_closed_loop(cells: dict[Vector2, Cell], to_check: set[Vector2]):
   seen = set()
-  for start in cells:
+  for start in to_check:
     if start in seen or len(cells[start].conns) != 2: continue
     seen.add(start)
     length = 1
@@ -118,44 +122,33 @@ def connect_from2(cells: dict[Vector2, Cell], from_coord: Vector2, to_coord: Vec
   other_coord = from_cell.pos_conns.pop()
   cells[other_coord].pos_conns.remove(from_coord)
 
-  deduce(cells, { from_coord, to_coord, other_coord })
+  changed = deduce(cells, { from_coord, to_coord, other_coord })
+  changed_cells = [cells[c] for c in changed]
   # See if we've reached an invalid state
-  formed_loop, length = find_closed_loop(cells)
-  if (any(len(c.pos_conns) + len(c.conns) < 2 for c in cells.values())
+  formed_loop, length = find_closed_loop(cells, changed)
+  if (any(len(c.pos_conns) + len(c.conns) < 2 for c in changed_cells)
       or formed_loop and length != len(cells)):
     return None
   return cells
 
-def copy_cells(cells: dict[Vector2, Cell]) -> dict[Vector2, Cell]:
-  return { k: Cell(set(c.conns), set(c.pos_conns)) for k, c in cells.items() }
+solved = { k: v for k, v in cells.items() if len(v.conns) == 2 }
+unsolved = { k: v for k, v in cells.items() if k not in solved }
+def copy_cells() -> dict[Vector2, Cell]:
+  return solved | { k: Cell(set(c.conns), set(c.pos_conns))
+                   for k, c in unsolved.items() }
 
-changed = True
-i = 0
-while changed:
-  changed = False
-  print(i, len([k for k, v in cells.items() if len(v.conns) != 2]))
-  i += 1
-
-  cells_iter = (c for c in cells.items() if len(c[1].pos_conns) == 2)
-  while not changed:
-    try:
-      coord, cell = next(cells_iter)
-    except:
-      break
+while unsolved:
+  for coord, cell in unsolved.items():
+    if len(cell.pos_conns) != 2: continue
     n1, n2 = cell.pos_conns
 
-    # Try connecting to n1
-    cells_1 = connect_from2(copy_cells(cells), coord, n1)
-    # If this is invalid, then we have to connect to n2
-    if cells_1 is None:
-      cells = connect_from2(cells, coord, n2)
-      changed = True
-      assert(cells is not None)
+    # Try connecting to n1, if invalid then deduce n2 connection
+    if connect_from2(copy_cells(), coord, n1) is None:
+      connect_from2(solved | unsolved, coord, n2)
     # Otherwise, check if connecting to n2 is invalid
-    else:
-      cells_2 = connect_from2(copy_cells(cells), coord, n2)
-      # If it is invalid, then we have to connect to n1
-      if cells_2 is None:
-        cells = cells_1
-        changed = True
+    elif connect_from2(copy_cells(), coord, n2) is None:
+      connect_from2(solved | unsolved, coord, n1)
+
+  solved |= { k: v for k, v in unsolved.items() if len(v.conns) == 2 }
+  unsolved = { k: v for k, v in unsolved.items() if k not in solved }
 print(calc_time(cells))
