@@ -9,10 +9,8 @@ My Advent of Code solutions in C# or Python.
 [![Stars 2019]( https://img.shields.io/badge/2019-50/50_⭐-dodgerblue?logo=adventofcode)](https://adventofcode.com/2019)
 
 ## Unfinished
-[![Stars 2023]( https://img.shields.io/badge/2023-42/50_⭐-dodgerblue?logo=adventofcode)](https://adventofcode.com/2023)
+[![Stars 2023]( https://img.shields.io/badge/2023-45/50_⭐-dodgerblue?logo=adventofcode)](https://adventofcode.com/2023)
 [![Stars 2021]( https://img.shields.io/badge/2021-16/50_⭐-dodgerblue?logo=adventofcode)](https://adventofcode.com/2021)
-
-> 2023: days 21 and 24 part 1 solved but not in this repo
 
 ## Missing from this repo
 [![Stars 2024]( https://img.shields.io/badge/2024-6/50_⭐-dodgerblue?logo=adventofcode)](https://adventofcode.com/2024)
